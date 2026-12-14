@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CeluVentas — aplicación móvil de gestión de ventas, clientes y métricas comerciales." />
-  <title>CeluVentas — Gestión de ventas móviles</title>
+  <meta name="description" content="Descargá CeluVentas para Android en Google Play. Registrá ventas, controlá el stock y organizá tus clientes desde el celular, incluso sin conexión." />
+  <link rel="icon" type="image/png" href="assets/celuventas.png" />
+  <title>CeluVentas — Ventas y stock para Android</title>
   <style>
     :root {
       --primary: #025e73;
       --primary-hover: #1b6e81;
       --secondary: #f2668b;
-      --tertiary: #03a688;
+      --tertiary: #00735e;
       --text: #1f2937;
-      --text-muted: #6b7280;
+      --text-muted: #536172;
       --bg: #f7fafc;
       --surface: #ffffff;
       --border: #e5e7eb;
@@ -30,6 +31,8 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 4rem;
+      scroll-padding-bottom: calc(3rem + env(safe-area-inset-bottom));
     }
 
     body {
@@ -45,7 +48,6 @@
       max-width: 100%;
       height: auto;
       display: block;
-      background: linear-gradient(135deg, #e8f4f7 0%, #f0f4f8 100%);
     }
 
     a {
@@ -82,10 +84,17 @@
     }
 
     .site-nav__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
       font-weight: 700;
       font-size: 1.15rem;
       color: var(--primary);
       text-decoration: none;
+    }
+
+    .site-nav__brand img {
+      border-radius: 8px;
     }
 
     .site-nav__brand:hover {
@@ -109,6 +118,24 @@
 
     .site-nav__links a:hover {
       color: var(--primary);
+    }
+
+    @media (max-width: 540px) {
+      html {
+        scroll-padding-top: 6rem;
+      }
+
+      .site-nav .wrap {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.6rem;
+      }
+
+      .site-nav__links {
+        justify-content: center;
+        column-gap: 0.85rem;
+        font-size: 0.85rem;
+      }
     }
 
     /* Buttons */
@@ -150,7 +177,7 @@
     }
 
     .btn--secondary:hover {
-      background: #029a7a;
+      background: #005e4c;
       color: #fff;
     }
 
@@ -211,29 +238,38 @@
     .hero__subtitle {
       margin: 0 0 1.5rem;
       font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+      text-wrap: pretty;
       color: var(--text-muted);
       max-width: 32rem;
     }
 
-    .hero__actions {
+    .play-badge {
+      display: block;
+      width: fit-content;
+      margin-bottom: 1rem;
+      border-radius: 10px;
+      transition: transform 0.15s ease;
+    }
+
+    .play-badge:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero__links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero__meta {
-      margin: 0;
+      gap: 0.5rem 1.25rem;
       font-size: 0.9rem;
-      color: var(--text-muted);
     }
 
-    .hero__meta strong {
-      color: var(--text);
+    .hero__links a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
 
     .hero__visual {
-      position: relative;
+      margin: 0 auto;
+      max-width: 28rem;
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow-hover);
@@ -242,16 +278,6 @@
 
     .hero__visual img {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-
-    .hero__visual::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 60%, rgba(2, 94, 115, 0.15) 100%);
-      pointer-events: none;
     }
 
     /* Section common */
@@ -265,7 +291,8 @@
 
     .section__header {
       text-align: center;
-      max-width: 36rem;
+      text-wrap: balance;
+      max-width: 40rem;
       margin: 0 auto 2.5rem;
     }
 
@@ -300,28 +327,10 @@
       .features-grid {
         grid-template-columns: repeat(3, 1fr);
       }
-
-      .features-grid li:last-child {
-        grid-column: span 1;
-      }
-    }
-
-    @media (min-width: 900px) {
-      .features-grid--five li:nth-child(4),
-      .features-grid--five li:nth-child(5) {
-        grid-column: span 1;
-      }
-    }
-
-    @media (min-width: 768px) and (max-width: 899px) {
-      .features-grid--five li:last-child {
-        grid-column: 1 / -1;
-        max-width: 50%;
-        margin: 0 auto;
-      }
     }
 
     .feature-card {
+      height: 100%;
       background: var(--surface);
       border-radius: var(--radius);
       padding: 1.35rem;
@@ -397,6 +406,7 @@
     }
 
     .chip {
+      display: block;
       padding: 0.5rem 1rem;
       font-size: 0.88rem;
       font-weight: 600;
@@ -411,13 +421,13 @@
     }
 
     .chip--secondary {
-      color: #c43d62;
+      color: #ac2a4d;
       background: rgba(242, 102, 139, 0.12);
       border-color: rgba(242, 102, 139, 0.25);
     }
 
     .chip--tertiary {
-      color: #02896f;
+      color: var(--tertiary);
       background: rgba(3, 166, 136, 0.12);
       border-color: rgba(3, 166, 136, 0.25);
     }
@@ -495,29 +505,73 @@
 
     /* Footer */
     .site-footer {
-      padding: 2.5rem 0;
-      text-align: center;
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+      padding-bottom: env(safe-area-inset-bottom);
       background: var(--primary);
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 0.9rem;
+      color: #fff;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .site-footer .wrap,
+    .site-footer__credit,
+    .site-footer__links {
+      display: flex;
+      align-items: center;
+      gap: 0 1.25rem;
+    }
+
+    .site-footer .wrap {
+      justify-content: space-between;
+      padding-block: 0.5rem;
+    }
+
+    .site-footer__credit {
+      column-gap: 0.5rem;
     }
 
     .site-footer a {
-      color: #fff;
+      color: inherit;
+      line-height: 1.5rem;
       text-decoration: underline;
+      text-underline-offset: 0.15em;
+      overflow-wrap: anywhere;
     }
 
-    .site-footer a:hover {
-      color: rgba(255, 255, 255, 0.9);
+    .site-footer a:hover,
+    .site-footer a:focus-visible {
+      text-decoration-thickness: 2px;
     }
 
-    .site-footer p {
-      margin: 0.3rem 0;
-    }
+    @media (max-width: 46rem) {
+      html {
+        scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+      }
 
-    .site-footer strong {
-      color: #fff;
-      font-size: 1rem;
+      .site-footer .wrap {
+        gap: 0.5rem;
+        padding: 0.25rem 0.75rem;
+        font-size: clamp(0.75rem, 3.6vw, 0.8125rem);
+      }
+
+      .site-footer__credit {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .site-footer__credit [aria-hidden] {
+        display: none;
+      }
+
+      .site-footer__links {
+        flex-shrink: 0;
+        max-width: 75%;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+      }
     }
   </style>
 </head>
@@ -525,7 +579,10 @@
 
   <nav class="site-nav" aria-label="Principal">
     <div class="wrap">
-      <a class="site-nav__brand" href="index.html">CeluVentas</a>
+      <a class="site-nav__brand" href="index.html">
+        <img src="assets/celuventas.png" alt="" width="32" height="32" />
+        CeluVentas
+      </a>
       <ul class="site-nav__links">
         <li><a href="#features">Funciones</a></li>
         <li><a href="#tecnologia">Tecnología</a></li>
@@ -540,21 +597,23 @@
         <span class="hero__badge">Android · Gestión comercial</span>
         <h1>CeluVentas</h1>
         <p class="hero__subtitle">
-          La app de gestión de ventas móviles para registrar operaciones,
-          administrar clientes y consultar métricas de tu negocio desde cualquier lugar.
+          Registrá ventas, controlá el stock y gestioná tus clientes desde el celular,
+          incluso sin conexión.
         </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="politicas-privacidad.html">Ver políticas</a>
-          <a class="btn btn--secondary" href="politicas-privacidad.html#eliminacion">Eliminar cuenta</a>
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=io.tanodami.celuventas">
+          <img src="assets/google-play-es-419.png" alt="Descargar CeluVentas en Google Play" width="194" height="75" />
+        </a>
+        <div class="hero__links">
+          <a href="politicas-privacidad.html">Política de privacidad</a>
+          <a href="politicas-privacidad.html#eliminacion">Eliminar cuenta</a>
         </div>
-        <p class="hero__meta">Desarrollada por <strong>Damián Diez</strong></p>
       </div>
       <figure class="hero__visual">
         <img
-          src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80&auto=format&fit=crop"
-          alt="Persona usando aplicación móvil de gestión comercial"
-          width="800"
-          height="600"
+          src="assets/carrito.jpg"
+          alt="Carrito de CeluVentas con el cliente, los productos y el total de la venta"
+          width="960"
+          height="855"
           loading="eager"
         />
       </figure>
@@ -569,7 +628,7 @@
           <p>Herramientas pensadas para comercios y vendedores en movimiento.</p>
         </header>
 
-        <ul class="features-grid features-grid--five">
+        <ul class="features-grid">
           <li>
             <article class="feature-card">
               <img
@@ -617,13 +676,20 @@
           </li>
           <li>
             <article class="feature-card feature-card--tertiary">
-              <div class="feature-card__icon" aria-hidden="true">☁️</div>
-              <h3>Sincronización en la nube</h3>
-              <p>Tus datos seguros y disponibles con Firebase cuando iniciás sesión.</p>
+              <div class="feature-card__icon" aria-hidden="true">📦</div>
+              <h3>Productos y stock</h3>
+              <p>Administrá tus productos y consultá cuántas unidades te quedan de cada uno.</p>
             </article>
           </li>
           <li>
             <article class="feature-card">
+              <div class="feature-card__icon" aria-hidden="true">☁️</div>
+              <h3>Sincronización en la nube</h3>
+              <p>Cuando recuperás la conexión, tus ventas se sincronizan automáticamente.</p>
+            </article>
+          </li>
+          <li>
+            <article class="feature-card feature-card--tertiary">
               <div class="feature-card__icon" aria-hidden="true">🔒</div>
               <h3>Seguridad de datos</h3>
               <p>Protección de tu información comercial con buenas prácticas y servicios confiables.</p>
@@ -690,13 +756,17 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="contacto" aria-label="Contacto">
     <div class="wrap">
-      <p><strong>Damián Diez</strong></p>
-      <p>&copy; 2026 CeluVentas</p>
-      <p>
-        <a href="mailto:android.endnote767@passinbox.com">android.endnote767@passinbox.com</a>
-      </p>
+      <div class="site-footer__credit">
+        <span>&copy; 2026 CeluVentas</span>
+        <span aria-hidden="true">·</span>
+        <span>Damián Diez</span>
+      </div>
+      <div class="site-footer__links">
+        <a href="mailto:celuventas.support@gmail.com" aria-label="Soporte de CeluVentas, celuventas.support@gmail.com">celuventas.support@gmail.com</a>
+        <a href="mailto:android.endnote767@passinbox.com" aria-label="Desarrollador, android.endnote767@passinbox.com">android.endnote767@passinbox.com</a>
+      </div>
     </div>
   </footer>
 

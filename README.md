@@ -1,6 +1,6 @@
 # CeluVentas — Sitio legal y landing
 
-Sitio web estático para la aplicación móvil **CeluVentas**, desarrollada por **Damián Diez**. Su único propósito es publicar la landing informativa y la documentación legal requerida (privacidad y eliminación de cuenta), por ejemplo para **Google Play Console** y **GitHub Pages**.
+Sitio web estático de **CeluVentas**, desarrollada por **Damián Diez**. Incluye el enlace de descarga para Android, las funciones de la app, los contactos de soporte y la documentación de privacidad y eliminación de cuenta.
 
 No incluye backend, frameworks ni lógica de aplicación: solo HTML y CSS.
 
@@ -8,7 +8,9 @@ No incluye backend, frameworks ni lógica de aplicación: solo HTML y CSS.
 
 | Archivo | Descripción |
 |---------|-------------|
-| `index.html` | Landing principal: presentación de la app, funciones, tecnología y enlaces legales |
+| `index.html` | Presentación de la app, descarga en Google Play, funciones, tecnología, contacto y enlaces legales |
+| `assets/` | Ícono y captura de CeluVentas y [distintivo de Google Play en español latinoamericano](https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png) |
+| `app-ads.txt` | Declaración de vendedores de publicidad autorizados |
 | `politicas-privacidad.html` | Política de privacidad completa y sección de eliminación de cuenta (`#eliminacion`) |
 | `politicas-privacidad.md` | Copia histórica en Markdown (no se publica; referencia interna) |
 
@@ -32,15 +34,11 @@ Si el repositorio se llama igual que el usuario (`usuario.github.io`), la landin
 
 ## URLs útiles
 
-Sustituí `<usuario>` y `<repo>` según tu caso:
-
-| Uso | URL |
-|-----|-----|
-| Landing | `https://<usuario>.github.io/<repo>/` |
-| Política de privacidad (Play Store) | `https://<usuario>.github.io/<repo>/politicas-privacidad.html` |
-| Eliminación de cuenta | `https://<usuario>.github.io/<repo>/politicas-privacidad.html#eliminacion` |
-
-Ejemplo publicado: [damianprogi.github.io](https://damianprogi.github.io/)
+- [Descargar CeluVentas en Google Play](https://play.google.com/store/apps/details?id=io.tanodami.celuventas)
+- [Página principal](https://damianprogi.github.io/celuventas/)
+- [Política de privacidad](https://damianprogi.github.io/celuventas/politicas-privacidad.html)
+- [Eliminación de cuenta](https://damianprogi.github.io/celuventas/politicas-privacidad.html#eliminacion)
+- [app-ads.txt en la raíz del dominio](https://damianprogi.github.io/app-ads.txt)
 
 ## Desarrollo local
 
@@ -55,8 +53,8 @@ Luego visitá `http://localhost:8080`.
 
 ## Contacto
 
-- **Desarrollador:** Damián Diez  
-- **Email:** [android.endnote767@passinbox.com](mailto:android.endnote767@passinbox.com)
+- **Soporte de CeluVentas** · [celuventas.support@gmail.com](mailto:celuventas.support@gmail.com)
+- **Damián Diez, desarrollador** · [android.endnote767@passinbox.com](mailto:android.endnote767@passinbox.com)
 
 ## Licencia
 
