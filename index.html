@@ -3,9 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Descargá CeluVentas para Android en Google Play. Registrá ventas, controlá el stock y organizá tus clientes desde el celular, incluso sin conexión." />
+  <title>CeluVentas — App de ventas y control de stock para Android</title>
+  <meta name="description" content="Registrá ventas, controlá el stock y gestioná clientes desde tu celular, incluso sin conexión. Descargá CeluVentas para Android y mirá los videos de ayuda." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" />
+  <link rel="canonical" href="https://damianprogi.github.io/celuventas/" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
   <link rel="icon" type="image/png" href="assets/celuventas.png" />
-  <title>CeluVentas — Ventas y stock para Android</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="CeluVentas" />
+  <meta property="og:url" content="https://damianprogi.github.io/celuventas/" />
+  <meta property="og:title" content="CeluVentas — Ventas y control de stock para Android" />
+  <meta property="og:description" content="Vendé desde el celular, incluso sin conexión. Descargá la app y aprendé a usarla con videos paso a paso." />
+  <meta property="og:image" content="https://damianprogi.github.io/celuventas/assets/carrito.jpg" />
+  <meta property="og:image:alt" content="Carrito de compras de CeluVentas para Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "CeluVentas — App de ventas y control de stock para Android",
+    "url": "https://damianprogi.github.io/celuventas/",
+    "inLanguage": "es-AR",
+    "mainEntity": {
+      "@type": "MobileApplication",
+      "@id": "https://damianprogi.github.io/celuventas/#app",
+      "name": "CeluVentas",
+      "description": "Aplicación para registrar ventas, controlar el stock, gestionar clientes y consultar reportes desde el celular.",
+      "operatingSystem": "Android",
+      "applicationCategory": "BusinessApplication",
+      "author": { "@type": "Person", "name": "Damián Diez" },
+      "image": "https://damianprogi.github.io/celuventas/assets/celuventas.png",
+      "screenshot": "https://damianprogi.github.io/celuventas/assets/carrito.jpg",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=io.tanodami.celuventas",
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "ARS" },
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "name": "Videos de ayuda de CeluVentas",
+        "url": "https://damianprogi.github.io/celuventas/#tutoriales"
+      }
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="assets/footer.css" />
   <style>
     :root {
       --primary: #025e73;
@@ -32,7 +72,6 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 4rem;
-      scroll-padding-bottom: calc(3rem + env(safe-area-inset-bottom));
     }
 
     body {
@@ -120,7 +159,7 @@
       color: var(--primary);
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       html {
         scroll-padding-top: 6rem;
       }
@@ -213,19 +252,6 @@
       }
     }
 
-    .hero__badge {
-      display: inline-block;
-      margin-bottom: 1rem;
-      padding: 0.35rem 0.9rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--tertiary);
-      background: rgba(3, 166, 136, 0.12);
-      border-radius: 999px;
-    }
-
     .hero h1 {
       margin: 0 0 0.75rem;
       font-size: clamp(2.25rem, 5.5vw, 3.25rem);
@@ -233,6 +259,16 @@
       line-height: 1.1;
       letter-spacing: -0.03em;
       color: var(--primary);
+    }
+
+    .hero__description {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: clamp(1.125rem, 2.25vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: normal;
+      text-wrap: balance;
     }
 
     .hero__subtitle {
@@ -246,13 +282,19 @@
     .play-badge {
       display: block;
       width: fit-content;
-      margin-bottom: 1rem;
+      margin-bottom: 0.25rem;
       border-radius: 10px;
       transition: transform 0.15s ease;
     }
 
     .play-badge:hover {
       transform: translateY(-2px);
+    }
+
+    .hero__download-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 1rem;
     }
 
     .hero__links {
@@ -390,6 +432,93 @@
       color: var(--text-muted);
     }
 
+    /* Tutoriales */
+    .tutorials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .tutorials li {
+      flex: 1 1 18rem;
+      max-width: 26rem;
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      grid-template-rows: auto 1fr auto;
+      gap: 0.4rem 1rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .tutorials h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .tutorials a:hover {
+      text-decoration: underline;
+    }
+
+    .tutorials p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tutorials__preview {
+      grid-row: 1 / -1;
+      position: relative;
+      align-self: center;
+    }
+
+    .tutorials__preview img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .tutorials__preview::after {
+      content: '▶';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--primary);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .tutorials__preview time {
+      position: absolute;
+      right: 0.2rem;
+      bottom: 0.2rem;
+      padding: 0 0.3rem;
+      color: white;
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .tutorials__guide {
+      justify-self: start;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      font-size: 0.875rem;
+    }
+
     /* Tech chips */
     .tech-section {
       text-align: center;
@@ -502,89 +631,19 @@
     .legal-card--primary {
       border-top: 4px solid var(--primary);
     }
-
-    /* Footer */
-    .site-footer {
-      position: sticky;
-      bottom: 0;
-      z-index: 10;
-      padding-bottom: env(safe-area-inset-bottom);
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.85rem;
-      line-height: 1.4;
-    }
-
-    .site-footer .wrap,
-    .site-footer__credit,
-    .site-footer__links {
-      display: flex;
-      align-items: center;
-      gap: 0 1.25rem;
-    }
-
-    .site-footer .wrap {
-      justify-content: space-between;
-      padding-block: 0.5rem;
-    }
-
-    .site-footer__credit {
-      column-gap: 0.5rem;
-    }
-
-    .site-footer a {
-      color: inherit;
-      line-height: 1.5rem;
-      text-decoration: underline;
-      text-underline-offset: 0.15em;
-      overflow-wrap: anywhere;
-    }
-
-    .site-footer a:hover,
-    .site-footer a:focus-visible {
-      text-decoration-thickness: 2px;
-    }
-
-    @media (max-width: 46rem) {
-      html {
-        scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom));
-      }
-
-      .site-footer .wrap {
-        gap: 0.5rem;
-        padding: 0.25rem 0.75rem;
-        font-size: clamp(0.75rem, 3.6vw, 0.8125rem);
-      }
-
-      .site-footer__credit {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .site-footer__credit [aria-hidden] {
-        display: none;
-      }
-
-      .site-footer__links {
-        flex-shrink: 0;
-        max-width: 75%;
-        flex-direction: column;
-        align-items: flex-end;
-        text-align: right;
-      }
-    }
   </style>
 </head>
-<body>
+<body id="inicio">
 
   <nav class="site-nav" aria-label="Principal">
     <div class="wrap">
-      <a class="site-nav__brand" href="index.html">
+      <a class="site-nav__brand" href="#inicio">
         <img src="assets/celuventas.png" alt="" width="32" height="32" />
         CeluVentas
       </a>
       <ul class="site-nav__links">
         <li><a href="#features">Funciones</a></li>
+        <li><a href="#tutoriales">Tutoriales</a></li>
         <li><a href="#tecnologia">Tecnología</a></li>
         <li><a href="#legal">Legal</a></li>
       </ul>
@@ -594,15 +653,19 @@
   <header class="hero">
     <div class="wrap hero__grid">
       <div class="hero__content">
-        <span class="hero__badge">Android · Gestión comercial</span>
-        <h1>CeluVentas</h1>
+        <h1>
+          CeluVentas
+          <span class="hero__description">App de ventas y control de stock para Android</span>
+        </h1>
         <p class="hero__subtitle">
           Registrá ventas, controlá el stock y gestioná tus clientes desde el celular,
           incluso sin conexión.
         </p>
-        <a class="play-badge" href="https://play.google.com/store/apps/details?id=io.tanodami.celuventas">
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=io.tanodami.celuventas"
+          target="_blank" rel="noopener" aria-label="Descargar CeluVentas en Google Play (se abre en otra pestaña)">
           <img src="assets/google-play-es-419.png" alt="Descargar CeluVentas en Google Play" width="194" height="75" />
         </a>
+        <p class="hero__download-note">Descarga gratuita. Incluye anuncios y compras en la app.</p>
         <div class="hero__links">
           <a href="politicas-privacidad.html">Política de privacidad</a>
           <a href="politicas-privacidad.html#eliminacion">Eliminar cuenta</a>
@@ -615,6 +678,7 @@
           width="960"
           height="855"
           loading="eager"
+          fetchpriority="high"
         />
       </figure>
     </div>
@@ -624,8 +688,8 @@
     <section id="features" class="section" aria-labelledby="features-title">
       <div class="wrap">
         <header class="section__header">
-          <h2 id="features-title">Todo lo que necesitás para vender mejor</h2>
-          <p>Herramientas pensadas para comercios y vendedores en movimiento.</p>
+          <h2 id="features-title">Ventas, stock y clientes en una sola app</h2>
+          <p>Herramientas para gestionar tu comercio o emprendimiento desde Android.</p>
         </header>
 
         <ul class="features-grid">
@@ -699,7 +763,48 @@
       </div>
     </section>
 
-    <section id="tecnologia" class="section section--alt tech-section" aria-labelledby="tech-title">
+    <section id="tutoriales" class="section section--alt" aria-labelledby="tutoriales-title">
+      <div class="wrap">
+        <header class="section__header">
+          <h2 id="tutoriales-title">Videos de ayuda de CeluVentas</h2>
+          <p>Tocá la imagen para abrir YouTube en otra pestaña o elegí la guía para seguir los pasos por escrito.</p>
+        </header>
+        <ul class="tutorials">
+          <li>
+            <a class="tutorials__preview" href="https://www.youtube.com/shorts/FH2SJ3vp1m8"
+              target="_blank" rel="noopener" aria-label="Ver la primera venta en YouTube (se abre en otra pestaña)">
+              <img src="assets/primera-venta.jpg" width="480" height="360" alt="" loading="lazy" />
+              <time datetime="PT1M30S">1:30</time>
+            </a>
+            <h3><a href="tutoriales/primeros-pasos.html">Primeros pasos con CeluVentas</a></h3>
+            <p>Armá el carrito y cobrá tu primera venta.</p>
+            <a class="tutorials__guide" href="tutoriales/primeros-pasos.html">Guía paso a paso</a>
+          </li>
+          <li>
+            <a class="tutorials__preview" href="https://www.youtube.com/shorts/JDR-SXCSWbQ"
+              target="_blank" rel="noopener" aria-label="Ver cómo agregar un producto en YouTube (se abre en otra pestaña)">
+              <img src="assets/agregar-producto.jpg" width="480" height="360" alt="" loading="lazy" />
+              <time datetime="PT49S">0:49</time>
+            </a>
+            <h3><a href="tutoriales/agregar-producto.html">Agregar un producto</a></h3>
+            <p>Elegí la unidad de venta y cargá el precio y el stock inicial.</p>
+            <a class="tutorials__guide" href="tutoriales/agregar-producto.html">Guía paso a paso</a>
+          </li>
+          <li>
+            <a class="tutorials__preview" href="https://www.youtube.com/shorts/sN6Fv_vkaYk"
+              target="_blank" rel="noopener" aria-label="Ver cómo agregar un cliente en YouTube (se abre en otra pestaña)">
+              <img src="assets/agregar-cliente.jpg" width="480" height="360" alt="" loading="lazy" />
+              <time datetime="PT44S">0:44</time>
+            </a>
+            <h3><a href="tutoriales/agregar-cliente.html">Agregar un cliente</a></h3>
+            <p>Guardá sus datos para encontrarlos en la próxima venta.</p>
+            <a class="tutorials__guide" href="tutoriales/agregar-cliente.html">Guía paso a paso</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tecnologia" class="section tech-section" aria-labelledby="tech-title">
       <div class="wrap">
         <header class="section__header">
           <h2 id="tech-title">Tecnología de confianza</h2>
@@ -727,7 +832,7 @@
       </div>
     </section>
 
-    <section id="legal" class="section" aria-labelledby="legal-title">
+    <section id="legal" class="section section--alt" aria-labelledby="legal-title">
       <div class="wrap">
         <header class="section__header">
           <h2 id="legal-title">Información legal</h2>

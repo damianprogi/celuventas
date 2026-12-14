@@ -3,9 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Política de privacidad de la aplicación CeluVentas, desarrollada por Damián Diez." />
+  <meta name="description" content="Conocé cómo CeluVentas trata y conserva tus datos, qué servicios utiliza y cómo solicitar la eliminación de tu cuenta y de los datos asociados." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://damianprogi.github.io/celuventas/politicas-privacidad.html" />
   <link rel="icon" type="image/png" href="assets/celuventas.png" />
-  <title>Política de privacidad — CeluVentas</title>
+  <title>Política de privacidad y eliminación de cuenta — CeluVentas</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="CeluVentas" />
+  <meta property="og:url" content="https://damianprogi.github.io/celuventas/politicas-privacidad.html" />
+  <meta property="og:title" content="Política de privacidad y eliminación de cuenta — CeluVentas" />
+  <meta property="og:description" content="Tratamiento de datos, contactos y pasos para solicitar la baja de tu cuenta de CeluVentas." />
+  <meta property="og:image" content="https://damianprogi.github.io/celuventas/assets/celuventas.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="assets/footer.css" />
   <style>
     :root {
       --color-text: #1a1a1a;
@@ -69,15 +80,23 @@
     }
 
     .site-nav__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      white-space: nowrap;
       font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--color-text);
+      font-size: 1.15rem;
+      color: #025e73;
       text-decoration: none;
+    }
+
+    .site-nav__brand img {
+      border-radius: 8px;
     }
 
     .site-nav__brand:hover {
       text-decoration: none;
-      color: var(--color-accent);
+      color: #1b6e81;
     }
 
     .site-nav__back {
@@ -166,30 +185,16 @@
     .policy-content li {
       margin-bottom: 0.35rem;
     }
-
-    .site-footer {
-      padding: 2rem 0 2.5rem;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--color-muted);
-      background: var(--color-surface);
-      border-top: 1px solid var(--color-border);
-    }
-
-    .site-footer p {
-      margin: 0.25rem 0;
-    }
-
-    .site-footer strong {
-      color: var(--color-text);
-    }
   </style>
 </head>
 <body>
 
   <nav class="site-nav" aria-label="Principal">
     <div class="wrap">
-      <a class="site-nav__brand" href="index.html">CeluVentas</a>
+      <a class="site-nav__brand" href="index.html">
+        <img src="assets/celuventas.png" alt="" width="32" height="32" />
+        CeluVentas
+      </a>
       <a class="site-nav__back" href="index.html">&larr; Volver al inicio</a>
     </div>
   </nav>
@@ -415,16 +420,17 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="contacto" aria-label="Contacto">
     <div class="wrap">
-      <p><strong>Damián Diez</strong></p>
-      <p>&copy; 2026 CeluVentas. <a href="index.html">Volver al inicio</a></p>
-      <p>
-        <a href="mailto:celuventas.support@gmail.com">celuventas.support@gmail.com</a>
-      </p>
-      <p>
-        <a href="mailto:android.endnote767@passinbox.com">android.endnote767@passinbox.com</a>
-      </p>
+      <div class="site-footer__credit">
+        <a href="index.html" aria-label="Volver al inicio de CeluVentas" title="Volver al inicio">&copy; 2026 CeluVentas</a>
+        <span aria-hidden="true">·</span>
+        <span>Damián Diez</span>
+      </div>
+      <div class="site-footer__links">
+        <a href="mailto:celuventas.support@gmail.com" aria-label="Soporte de CeluVentas, celuventas.support@gmail.com">celuventas.support@gmail.com</a>
+        <a href="mailto:android.endnote767@passinbox.com" aria-label="Desarrollador, android.endnote767@passinbox.com">android.endnote767@passinbox.com</a>
+      </div>
     </div>
   </footer>
 
